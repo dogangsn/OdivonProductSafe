@@ -2,6 +2,7 @@
 
 # Compiled output
 /dist
+/.wrangler
 /src/app/core/version/build-info.ts
 /public/version.json
 /tmp
