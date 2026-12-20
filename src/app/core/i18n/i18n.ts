@@ -16,6 +16,7 @@ const EN:Record<string,string>={'nav.overview':'Overview','nav.modules':'Modules
 const DICTS:Partial<Record<SupportedLang,Record<string,string>>>={tr:TR,en:EN};
 @Injectable({providedIn:'root'}) export class I18nStore{
   readonly currentLang=signal<SupportedLang>(this.initial());readonly options=LANGUAGES;readonly active=computed(()=>LANGUAGES.find(x=>x.code===this.currentLang())??LANGUAGES[0]);
-  setLanguage(lang:SupportedLang):void{this.currentLang.set(lang);localStorage.setItem('odivon:preferred_lang',lang);document.documentElement.lang=lang;document.documentElement.dir=this.active().dir;document.documentElement.classList.toggle('rtl',this.active().dir==='rtl');}
+  setLanguage(lang:SupportedLang,persist=true):void{this.currentLang.set(lang);if(persist)localStorage.setItem('odivon:preferred_lang',lang);document.documentElement.lang=lang;document.documentElement.dir=this.active().dir;document.documentElement.classList.toggle('rtl',this.active().dir==='rtl');}
+  hasStoredPreference():boolean{return Boolean(localStorage.getItem('odivon:preferred_lang'));}
   t(key:string):string{return DICTS[this.currentLang()]?.[key]??TR[key]??key;}private initial():SupportedLang{const value=localStorage.getItem('odivon:preferred_lang')as SupportedLang|null;return LANGUAGES.some(x=>x.code===value)?value!:'tr';}}
 @Pipe({name:'t',pure:false}) export class TranslatePipe implements PipeTransform{private readonly i18n=inject(I18nStore);transform(key:string):string{this.i18n.currentLang();return this.i18n.t(key);}}

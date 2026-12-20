@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /overview
+Disallow: /activity
+Disallow: /settings
+Disallow: /products
+Disallow: /risk-register
+Disallow: /supplier-evidence
+Disallow: /incidents
+Disallow: /recalls
+
+Sitemap: https://productsafe.odivon.com/sitemap.xml

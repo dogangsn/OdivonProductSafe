@@ -1,6 +1,6 @@
 # OdivonProductSafe
 
-Odivon'un F‑Gas uyumluluk ve saha operasyonu ürünüdür. Angular 22, Signals, Tailwind CSS 4 ve Odivon UI Design System ile geliştirilir.
+Odivon'un Genel Ürün Güvenliği (AB GPSR 2023/988 & 7223 Sayılı Kanun) uyumluluk ve operasyon ürünüdür. Angular 22, Signals, Tailwind CSS 4 ve Odivon UI Design System ile geliştirilir.
 
 ## Yerel geliştirme
 

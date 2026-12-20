@@ -1,0 +1,10 @@
+{
+  "name": "Odivon ProductSafe",
+  "short_name": "ProductSafe",
+  "description": "Genel Ürün Güvenliği (GPSR) ve Piyasa Gözetimi Uyumluluk Platformu",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#7c3aed",
+  "lang": "tr"
+}
