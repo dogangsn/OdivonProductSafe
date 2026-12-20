@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { email, FormField, form, minLength, required, submit } from '@angular/forms/signals';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { trackEvent } from '../../core/analytics/track';
 import { AuthStore } from '../../core/auth/auth-store';
 import { TranslatePipe } from '../../core/i18n/i18n';
 import { PRODUCT } from '../../domain/product-manifest';
@@ -201,8 +202,13 @@ export class AuthPage {
       this.error.set('');
       try {
         const value = this.model();
-        if (this.isRegister) await this.auth.register(value.name, value.email, value.password);
-        else await this.auth.signIn(value.email, value.password);
+        if (this.isRegister) {
+          await this.auth.register(value.name, value.email, value.password);
+          trackEvent('sign_up', { method: 'email' });
+        } else {
+          await this.auth.signIn(value.email, value.password);
+          trackEvent('login', { method: 'email' });
+        }
         await this.router.navigateByUrl('/overview');
       } catch {
         this.error.set('İşlem tamamlanamadı. Bilgilerinizi kontrol edip tekrar deneyin.');
