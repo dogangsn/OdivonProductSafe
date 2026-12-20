@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthStore } from '../core/auth/auth-store';
 import { I18nStore, SupportedLang } from '../core/i18n/i18n';
@@ -51,8 +51,8 @@ import { PRODUCT } from '../domain/product-manifest';
         <div class="mb-5 rounded-2xl bg-slate-50 p-3 dark:bg-slate-800">
           <div class="flex items-center gap-3">
             <span
-              class="grid size-9 place-items-center rounded-xl bg-violet-100 text-sm font-black text-violet-700 dark:bg-violet-500/15 dark:text-violet-300"
-              >DY</span
+              class="grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet-500/15 to-indigo-500/20 text-xs font-black text-violet-700 ring-1 ring-violet-500/20 dark:text-violet-300"
+              >{{ initials() }}</span
             >
             <div class="min-w-0">
               <strong class="block truncate text-xs">{{ auth.session()?.name }}</strong
@@ -82,6 +82,12 @@ import { PRODUCT } from '../domain/product-manifest';
             ><strong class="mt-2 block text-sm">Yardıma mı ihtiyacınız var?</strong
             ><span class="mt-1 block text-xs text-violet-100">Odivon destek ekibi yanınızda.</span>
           </div>
+          <a
+            routerLink="/"
+            class="odv-btn-ghost mb-1 w-full justify-start text-xs text-slate-500"
+          >
+            <span class="material-symbols-rounded !text-lg">public</span>Tanıtım sayfası
+          </a>
           <button type="button" class="odv-btn-ghost w-full justify-start" (click)="logout()">
             <span class="material-symbols-rounded">logout</span>Güvenli çıkış
           </button>
@@ -89,7 +95,7 @@ import { PRODUCT } from '../domain/product-manifest';
       </aside>
       <div class="lg:ms-72">
         <header
-          class="sticky top-0 z-20 flex min-h-16 items-center justify-between border-b border-slate-200 bg-white/90 px-4 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90 sm:px-6"
+          class="odv-glass sticky top-0 z-20 flex min-h-16 items-center justify-between border-x-0 border-t-0 px-4 sm:px-6"
         >
           <div class="flex items-center gap-3">
             <button
@@ -143,6 +149,11 @@ export class AppShell {
   readonly i18n = inject(I18nStore);
   readonly mobileOpen = signal(false);
   readonly dark = signal(localStorage.getItem('odivon:theme') === 'dark');
+  readonly initials = computed(() => {
+    const name = this.auth.session()?.name?.trim() ?? 'OD';
+    const parts = name.split(/\s+/).filter(Boolean);
+    return ((parts[0]?.[0] ?? 'O') + (parts[1]?.[0] ?? parts[0]?.[1] ?? 'D')).toUpperCase();
+  });
   readonly menu = [
     { path: '/overview', icon: 'dashboard', label: 'Genel Bakış' },
     ...PRODUCT_NAVIGATION.map((item) => ({

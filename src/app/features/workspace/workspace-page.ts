@@ -42,32 +42,48 @@ interface RecordRow {
           </button></app-page-header
         >
         <section
-          class="odv-card overflow-hidden bg-gradient-to-br from-slate-950 via-violet-950 to-blue-950 p-6 text-white lg:p-8"
+          class="relative overflow-hidden rounded-3xl border border-slate-800/80 bg-[#070b14] p-6 text-white shadow-2xl lg:p-8"
         >
-          <div class="grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-center">
+          <div
+            class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_15%_0%,rgba(124,58,237,0.35),transparent_60%),radial-gradient(circle_at_90%_90%,rgba(16,185,129,0.2),transparent_50%)]"
+            aria-hidden="true"
+          ></div>
+          <div class="relative grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-center">
             <div>
               <div
-                class="mb-3 inline-flex items-center gap-2 rounded-full bg-emerald-400/10 px-3 py-1 text-xs font-bold text-emerald-300"
+                class="mb-3 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-bold text-emerald-300"
               >
-                <span class="size-2 animate-pulse rounded-full bg-emerald-400"></span>CANLI UYUM
-                RADARI
+                <span class="relative flex size-2">
+                  <span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+                  <span class="relative inline-flex size-2 rounded-full bg-emerald-400"></span>
+                </span>
+                CANLI UYUM RADARI
               </div>
-              <h2 class="m-0 text-2xl font-black">Operasyonlar kontrol altında</h2>
-              <p class="max-w-2xl text-sm leading-6 text-slate-300">
-                Tüm iş akışları MainAPI ile senkronize; kritik operasyonlar anlık takip ediliyor.
+              <h2 class="m-0 text-2xl font-black tracking-tight sm:text-3xl">Operasyonlar kontrol altında</h2>
+              <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-300">
+                AB GPSR 2023/988 ürün güvenliği kayıtları, risk değerlendirmeleri ve tedarikçi kanıtları tek merkezde izleniyor.
               </p>
+              <div class="mt-4 max-w-md">
+                <div class="mb-1.5 flex justify-between text-[11px] font-bold text-slate-400">
+                  <span>Genel Uyumluluk Skoru</span>
+                  <span class="text-emerald-300">%98</span>
+                </div>
+                <div class="h-2 overflow-hidden rounded-full bg-slate-800 p-0.5">
+                  <div class="h-full w-[98%] rounded-full bg-gradient-to-r from-violet-500 via-indigo-400 to-emerald-400"></div>
+                </div>
+              </div>
             </div>
             <div class="grid grid-cols-3 gap-3 text-center">
-              <div class="rounded-2xl bg-white/10 p-4">
-                <strong class="block text-2xl">98%</strong
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-xs">
+                <strong class="block text-2xl font-black">98%</strong
                 ><span class="text-xs text-slate-300">Sistem</span>
               </div>
-              <div class="rounded-2xl bg-white/10 p-4">
-                <strong class="block text-2xl">76%</strong
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-xs">
+                <strong class="block text-2xl font-black text-emerald-300">76%</strong
                 ><span class="text-xs text-slate-300">Tamamlanma</span>
               </div>
-              <div class="rounded-2xl bg-white/10 p-4">
-                <strong class="block text-2xl">42</strong
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-xs">
+                <strong class="block text-2xl font-black text-violet-300">42</strong
                 ><span class="text-xs text-slate-300">Bugün</span>
               </div>
             </div>
@@ -76,25 +92,44 @@ interface RecordRow {
         <section aria-label="Temel göstergeler" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           @for (metric of product.metrics; track metric.labelKey; let first = $first) {
             <article
-              class="odv-card p-5"
+              class="odv-card flex flex-col justify-between p-5 hover:-translate-y-0.5"
+              [class.!border-violet-500/40]="first"
               [class.!bg-gradient-to-br]="first"
               [class.!from-violet-600]="first"
+              [class.!via-purple-600]="first"
               [class.!to-indigo-700]="first"
               [class.!text-white]="first"
+              [class.!shadow-xl]="first"
+              [class.!shadow-violet-600/25]="first"
             >
               <div class="mb-4 flex items-center justify-between">
                 <span
-                  class="text-xs font-extrabold uppercase tracking-wider"
+                  class="text-[11px] font-extrabold uppercase tracking-wider"
                   [class.text-slate-500]="!first"
+                  [class.text-white/85]="first"
                   >{{ metric.labelKey | t }}</span
-                ><span class="material-symbols-rounded" [class.text-violet-600]="!first"
-                  >monitoring</span
                 >
+                <span
+                  class="grid size-9 place-items-center rounded-xl"
+                  [class.bg-white/15]="first"
+                  [class.bg-violet-50]="!first"
+                  [class.text-violet-600]="!first"
+                  [class.dark:bg-violet-950/60]="!first"
+                  [class.dark:text-violet-300]="!first"
+                >
+                  <span class="material-symbols-rounded !text-lg">monitoring</span>
+                </span>
               </div>
-              <strong class="block text-4xl font-black">{{ metric.value }}</strong
-              ><span class="mt-2 block text-xs" [class.text-slate-500]="!first">{{
-                metric.noteKey | t
-              }}</span>
+              <strong class="block text-4xl font-black tracking-tight">{{ metric.value }}</strong
+              ><span
+                class="mt-3 block border-t pt-2.5 text-xs font-semibold"
+                [class.border-white/15]="first"
+                [class.text-white/85]="first"
+                [class.border-slate-100]="!first"
+                [class.dark:border-slate-800]="!first"
+                [class.text-slate-500]="!first"
+                >{{ metric.noteKey | t }}</span
+              >
             </article>
           }
         </section>

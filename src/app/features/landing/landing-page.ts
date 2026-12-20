@@ -80,11 +80,9 @@ export function landingUrl(lang: LandingLang): string {
         >{{ c().skip }}</a
       >
 
-      <header
-        class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/85 backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-900/85"
-      >
+      <header class="sticky top-0 z-50 px-3 pt-3 sm:px-6 lg:px-8">
         <div
-          class="mx-auto flex min-h-18 max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8"
+          class="odv-glass mx-auto flex min-h-16 max-w-[1400px] flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-2.5 sm:px-5"
         >
           <div class="flex flex-wrap items-center gap-3 sm:gap-4">
             <a routerLink="/" class="flex items-center gap-3 text-inherit no-underline">
@@ -185,18 +183,14 @@ export function landingUrl(lang: LandingLang): string {
       <main id="main">
         <!-- HERO -->
         <section
-          class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-violet-950 to-slate-900 pt-16 pb-24 text-white sm:pt-24 sm:pb-32"
+          class="relative -mt-20 overflow-hidden bg-[#070b14] pt-32 pb-28 text-white sm:pt-40 sm:pb-36"
         >
           <div
-            class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_75%)]"
+            class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(124,58,237,0.34),transparent_65%),radial-gradient(circle_at_85%_80%,rgba(16,185,129,0.16),transparent_45%)]"
             aria-hidden="true"
           ></div>
           <div
-            class="pointer-events-none absolute -start-24 top-10 size-96 rounded-full bg-violet-500/25 blur-3xl"
-            aria-hidden="true"
-          ></div>
-          <div
-            class="pointer-events-none absolute end-0 bottom-0 size-96 rounded-full bg-indigo-500/25 blur-3xl"
+            class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_78%)]"
             aria-hidden="true"
           ></div>
 
@@ -289,7 +283,7 @@ export function landingUrl(lang: LandingLang): string {
               ></div>
               <div
                 class="relative rounded-2xl border border-white/15 bg-slate-900/90 p-4 shadow-2xl backdrop-blur-xl sm:p-6"
-                role="img"
+                role="region"
                 [attr.aria-label]="c().mock.aria"
               >
                 <div class="mb-4 flex items-center justify-between border-b border-slate-800 pb-3 text-xs">
@@ -301,23 +295,52 @@ export function landingUrl(lang: LandingLang): string {
                       >productsafe.odivon.com/overview</span
                     >
                   </div>
-                  <span class="odv-badge-success !text-[10px]">{{ c().mock.live }}</span>
+                  <div class="flex items-center gap-2">
+                    <span class="relative flex size-2">
+                      <span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+                      <span class="relative inline-flex size-2 rounded-full bg-emerald-400"></span>
+                    </span>
+                    <span class="odv-badge-success !text-[10px]">{{ c().mock.live }}</span>
+                  </div>
+                </div>
+
+                <div
+                  class="mb-4 inline-flex w-full rounded-xl border border-slate-800 bg-slate-950/80 p-1 text-[11px] font-bold"
+                  role="tablist"
+                  [attr.aria-label]="c().mock.riskTitle"
+                >
+                  @for (tab of previewTabs(); track tab.key; let i = $index) {
+                    <button
+                      type="button"
+                      role="tab"
+                      class="flex-1 rounded-lg px-2.5 py-1.5 transition-all"
+                      [attr.aria-selected]="previewTab() === i"
+                      [class]="
+                        previewTab() === i
+                          ? 'bg-violet-600 text-white shadow-sm'
+                          : 'text-slate-400 hover:text-white'
+                      "
+                      (click)="previewTab.set(i)"
+                    >
+                      {{ tab.label }}
+                    </button>
+                  }
                 </div>
 
                 <div class="grid grid-cols-3 gap-3">
-                  <div class="rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 p-3.5 text-white">
-                    <span class="block text-[10px] font-bold text-violet-100 uppercase">{{ c().mock.ready }}</span>
-                    <strong class="mt-1 block text-2xl font-black">{{ percent(0.98) }}</strong>
+                  <div class="rounded-xl bg-gradient-to-br from-violet-600 via-purple-600 to-indigo-600 p-3.5 text-white shadow-lg shadow-violet-600/25">
+                    <span class="block text-[10px] font-bold text-violet-100 uppercase">{{ activePreview().kpiA }}</span>
+                    <strong class="mt-1 block text-2xl font-black">{{ activePreview().valA }}</strong>
                     <span class="text-[10px] text-violet-100">{{ c().mock.fullChain }}</span>
                   </div>
                   <div class="rounded-xl border border-slate-800 bg-slate-800/70 p-3.5">
-                    <span class="block text-[10px] font-bold text-slate-400 uppercase">{{ c().mock.products }}</span>
-                    <strong class="mt-1 block text-2xl font-black text-white">1.248</strong>
+                    <span class="block text-[10px] font-bold text-slate-400 uppercase">{{ activePreview().kpiB }}</span>
+                    <strong class="mt-1 block text-2xl font-black text-white">{{ activePreview().valB }}</strong>
                     <span class="text-[10px] text-emerald-400">{{ c().mock.allCurrent }}</span>
                   </div>
                   <div class="rounded-xl border border-slate-800 bg-slate-800/70 p-3.5">
-                    <span class="block text-[10px] font-bold text-slate-400 uppercase">{{ c().mock.dossiers }}</span>
-                    <strong class="mt-1 block text-2xl font-black text-emerald-400">340</strong>
+                    <span class="block text-[10px] font-bold text-slate-400 uppercase">{{ activePreview().kpiC }}</span>
+                    <strong class="mt-1 block text-2xl font-black text-emerald-400">{{ activePreview().valC }}</strong>
                     <span class="text-[10px] text-slate-400">{{ c().mock.verifiedCount }}</span>
                   </div>
                 </div>
@@ -698,7 +721,27 @@ export class LandingPage {
   readonly version = BUILD_INFO.version;
   readonly dark = signal(localStorage.getItem('odivon:theme') === 'dark');
   readonly cycle = signal<'monthly' | 'yearly'>('yearly');
+  readonly previewTab = signal(0);
   readonly plans = signal<readonly PublicPlan[]>(DEFAULT_PLANS);
+
+  readonly previewTabs = computed(() => {
+    const mods = this.c().modules.items;
+    return [
+      { key: 'risk', label: mods[1]?.title.split(' ')[0] ?? 'Risk' },
+      { key: 'evidence', label: mods[2]?.title.split(' ')[0] ?? 'Evidence' },
+      { key: 'recall', label: mods[4]?.title.split(' ')[0] ?? 'Recall' },
+    ];
+  });
+
+  readonly activePreview = computed(() => {
+    const mock = this.c().mock;
+    const states = [
+      { kpiA: mock.ready, valA: this.percent(0.98), kpiB: mock.products, valB: '1.248', kpiC: mock.dossiers, valC: '340' },
+      { kpiA: mock.dossiers, valA: this.percent(0.96), kpiB: mock.products, valB: '412', kpiC: mock.verified, valC: '396' },
+      { kpiA: mock.ready, valA: this.percent(1), kpiB: mock.products, valB: '0', kpiC: mock.dossiers, valC: '18' },
+    ];
+    return states[this.previewTab()] ?? states[0];
+  });
 
   readonly languages = LANGUAGES.filter((option) => isLandingLang(option.code));
   readonly lang = computed<LandingLang>(() => landingLangFor(this.i18n.currentLang()));

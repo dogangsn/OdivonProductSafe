@@ -16,14 +16,22 @@ import { PRODUCT } from '../../domain/product-manifest';
         <div
           class="absolute -start-20 top-20 size-80 rounded-full bg-fuchsia-400/20 blur-3xl"
         ></div>
-        <div class="relative flex items-center gap-3">
-          <span class="grid size-11 place-items-center rounded-2xl bg-white/15"
-            ><span class="material-symbols-rounded">verified_user</span></span
+        <div class="relative flex items-center justify-between gap-3">
+          <a routerLink="/" class="flex items-center gap-3 text-inherit no-underline">
+            <span class="grid size-11 place-items-center rounded-2xl bg-white/15 ring-1 ring-white/20"
+              ><span class="material-symbols-rounded">verified_user</span></span
+            >
+            <div>
+              <strong class="text-xl">Odivon</strong
+              ><span class="block text-xs text-violet-200">{{ product.name }}</span>
+            </div>
+          </a>
+          <a
+            routerLink="/"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-bold text-white/90 transition-colors hover:bg-white/20"
           >
-          <div>
-            <strong class="text-xl">Odivon</strong
-            ><span class="block text-xs text-violet-200">{{ product.name }}</span>
-          </div>
+            <span class="material-symbols-rounded !text-base directional-icon">arrow_back</span>Ana sayfa
+          </a>
         </div>
         <div class="relative max-w-2xl">
           <span
@@ -54,9 +62,9 @@ import { PRODUCT } from '../../domain/product-manifest';
         <p class="relative text-xs text-indigo-300">Odivon güvenli bulut altyapısı · KVKK odaklı</p>
       </section>
       <section
-        class="flex min-h-screen items-center justify-center bg-slate-50 p-5 text-slate-900 dark:bg-[#0b1120] dark:text-white"
+        class="flex min-h-screen items-center justify-center bg-slate-50 p-5 text-slate-900 dark:bg-[#070b14] dark:text-white"
       >
-        <div class="w-full max-w-md">
+        <div class="odv-card odv-fade-up w-full max-w-md p-7 sm:p-9">
           <div class="mb-8 flex items-center gap-3 lg:hidden">
             <span class="grid size-10 place-items-center rounded-xl bg-violet-600 text-white"
               ><span class="material-symbols-rounded">verified_user</span></span
